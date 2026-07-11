@@ -1,159 +1,172 @@
 # Task Manager API
 
-A Task Management REST API built with Django REST Framework that allows users to create, update, delete, search, filter, and manage tasks securely.
+A RESTful Task Management API built with Django REST Framework. This project allows authenticated users to manage their personal tasks securely with JWT authentication, custom permissions, filtering, searching, ordering, pagination, and PostgreSQL.
+
+---
 
 ## Features
 
-- JWT Authentication
-- Task CRUD Operations
-- Owner-Based Access Control
-- Custom Permissions
-- Filtering by Status
-- Search Functionality
-- Ordering
-- Pagination
-- Swagger/OpenAPI Documentation
-- RESTful API Design
+* JWT Authentication
+* Task CRUD Operations
+* Owner-Based Access Control
+* Custom Permissions
+* Filtering by Status
+* Search Functionality
+* Ordering
+* Pagination
+* PostgreSQL Database Integration
+* RESTful API Design
+
+---
 
 ## Tech Stack
 
-- Python
-- Django
-- Django REST Framework
-- Simple JWT
-- Django Filter
-- drf-spectacular (Swagger/OpenAPI)
-- SQLite
+* Python
+* Django
+* Django REST Framework
+* PostgreSQL
+* Simple JWT
+* Django Filter
 
-## Project Structure
-
-```text
-tasks/
-├── models.py
-├── serializers.py
-├── views.py
-├── permissions.py
-├── urls.py
-```
-
-## API Endpoints
-
-### Authentication
-
-```http
-POST /api/token/
-POST /api/token/refresh/
-```
-
-### Tasks
-
-```http
-GET     /tasks/
-POST    /tasks/
-
-GET     /tasks/<id>/
-PATCH   /tasks/<id>/
-DELETE  /tasks/<id>/
-```
-
-## Filtering
-
-Filter tasks by status:
-
-```http
-GET /tasks/?status=todo
-GET /tasks/?status=in_progress
-GET /tasks/?status=done
-```
-
-## Search
-
-Search by title or description:
-
-```http
-GET /tasks/?search=django
-```
-
-## Ordering
-
-Order results by:
-
-```http
-GET /tasks/?ordering=created_at
-GET /tasks/?ordering=-created_at
-
-GET /tasks/?ordering=deadline
-GET /tasks/?ordering=-deadline
-```
-
-## Pagination
-
-```http
-GET /tasks/?page=1
-GET /tasks/?page=2
-```
+---
 
 ## Installation
 
-Clone the repository:
+### 1. Clone the repository
 
 ```bash
-git clone git@github.com:elya3243/drf-task-manager-api.git
-cd drf-task-manager-api
+git clone https://github.com/elya3243/task_manager.git
+cd task_manager
 ```
 
-Create and activate a virtual environment:
+### 2. Create and activate a virtual environment
+
+Linux/macOS
 
 ```bash
-python -m venv venv
+python3 -m venv venv
 source venv/bin/activate
 ```
 
-Install dependencies:
+Windows
+
+```bash
+python -m venv venv
+venv\Scripts\activate
+```
+
+### 3. Install dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-Run migrations:
+### 4. Configure the database
+
+Create a PostgreSQL database and update the `DATABASES` configuration in `settings.py`.
+
+Example:
+
+```python
+DATABASES = {
+    "default": {
+        "ENGINE": "django.db.backends.postgresql",
+        "NAME": "taskmanagerdb",
+        "USER": "your_username",
+        "PASSWORD": "your_password",
+        "HOST": "127.0.0.1",
+        "PORT": "5432"
+    }
+}
+```
+
+> Replace the database credentials with your own PostgreSQL configuration.
+
+### 5. Apply migrations
 
 ```bash
 python manage.py migrate
 ```
 
-Start the development server:
+### 6. Create a superuser (Optional)
+
+```bash
+python manage.py createsuperuser
+```
+
+### 7. Run the development server
 
 ```bash
 python manage.py runserver
 ```
 
-## API Documentation
+---
 
-Swagger UI:
+## API Endpoints
 
-```text
-/api/docs/
+| Method | Endpoint              | Description                          |
+| ------ | --------------------- | ------------------------------------ |
+| POST   | `/api/token/`         | Obtain JWT access and refresh tokens |
+| POST   | `/api/token/refresh/` | Refresh access token                 |
+| GET    | `/api/tasks/`         | List authenticated user's tasks      |
+| POST   | `/api/tasks/`         | Create a new task                    |
+| GET    | `/api/tasks/<id>/`    | Retrieve a task                      |
+| PUT    | `/api/tasks/<id>/`    | Update a task                        |
+| PATCH  | `/api/tasks/<id>/`    | Partially update a task              |
+| DELETE | `/api/tasks/<id>/`    | Delete a task                        |
+
+---
+
+## Query Parameters
+
+### Filter by status
+
+```
+/api/tasks/?status=todo
 ```
 
-OpenAPI Schema:
+### Search
 
-```text
-/api/schema/
 ```
+/api/tasks/?search=meeting
+```
+
+### Ordering
+
+```
+/api/tasks/?ordering=deadline
+```
+
+or
+
+```
+/api/tasks/?ordering=-created_at
+```
+
+---
+
+## Authentication
+
+All task endpoints require JWT authentication.
+
+Example:
+
+```
+Authorization: Bearer <your_access_token>
+```
+
+---
 
 ## Future Improvements
 
-- PostgreSQL Support
-- Docker Integration
-- Automated Testing
-- User Registration Endpoint
-- Task Categories
-- Task Priority Levels
+* Docker support
+* Environment variables (.env)
+* Automated testing
+* CI/CD
+* Celery for background tasks
 
-## Author
+---
 
-**Elyas Derakhshanfar**
+## License
 
-GitHub: https://github.com/elya3243
-
-LinkedIn: https://www.linkedin.com/in/elyas-derakhshanfar/
+This project is intended for learning and portfolio purposes.
